@@ -1,4 +1,4 @@
-<a href="docs/demo.mp4"><img src="docs/demo.gif" alt="snowfall-js falling on a web page" width="100%"></a>
+<a href="docs/demo.mp4"><picture><source srcset="docs/demo.webp" type="image/webp"><img src="docs/demo.gif" alt="snowfall-js falling on a web page" width="840" height="548"></picture></a>
 
 # snowfall-js
 

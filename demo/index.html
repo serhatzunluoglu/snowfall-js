@@ -3,16 +3,52 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>snowfall-js demo</title>
+        <title>snowfall-js: falling snow effect for React, Next.js and JavaScript</title>
+        <meta name="description" content="A soft, layered falling snow animation for React, Next.js and plain JavaScript websites. One canvas, no dependencies, scroll-reactive wind, Server Component friendly. Free and MIT licensed." />
+        <meta name="keywords" content="snow effect, falling snow, snowfall, react snow, next.js snow, christmas animation, winter theme, canvas animation, javascript snow" />
+        <meta name="author" content="Serhat İsmail Zunluoğlu" />
+        <meta name="theme-color" content="#0c1628" />
+        <link rel="canonical" href="https://serhatzunluoglu.github.io/snowfall-js/" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="snowfall-js" />
+        <meta property="og:title" content="snowfall-js: falling snow effect for React and Next.js" />
+        <meta property="og:description" content="Soft, layered falling snow for any website. One canvas, no dependencies, reacts to scrolling." />
+        <meta property="og:url" content="https://serhatzunluoglu.github.io/snowfall-js/" />
+        <meta property="og:image" content="https://serhatzunluoglu.github.io/snowfall-js/social-preview.png" />
+        <meta property="og:image:width" content="1280" />
+        <meta property="og:image:height" content="640" />
+        <meta property="og:image:alt" content="snowfall-js: falling snow for React and Next.js" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="snowfall-js: falling snow effect for React and Next.js" />
+        <meta name="twitter:description" content="Soft, layered falling snow for any website. One canvas, no dependencies, reacts to scrolling." />
+        <meta name="twitter:image" content="https://serhatzunluoglu.github.io/snowfall-js/social-preview.png" />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareSourceCode",
+                "name": "snowfall-js",
+                "description": "Soft, layered falling snow animation for React, Next.js and plain JavaScript.",
+                "url": "https://serhatzunluoglu.github.io/snowfall-js/",
+                "codeRepository": "https://github.com/serhatzunluoglu/snowfall-js",
+                "programmingLanguage": ["TypeScript", "JavaScript"],
+                "runtimePlatform": "Web browser",
+                "license": "https://opensource.org/licenses/MIT",
+                "author": { "@type": "Person", "name": "Serhat İsmail Zunluoğlu", "url": "https://github.com/serhatzunluoglu" }
+            }
+        </script>
+
         <style>
             * { box-sizing: border-box; }
             body {
                 margin: 0;
-                min-height: 260vh;
                 font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+                line-height: 1.6;
                 color: #eef3fb;
                 background: #0c1628;
             }
+            a { color: #9fc6ff; }
             .hero {
                 min-height: 100vh;
                 display: grid;
@@ -22,32 +58,91 @@
                 padding: 24px;
                 background: radial-gradient(ellipse at 50% 25%, #2c4a72 0%, #142640 55%, #0c1628 100%);
             }
-            h1 { margin: 0; font-size: clamp(36px, 7vw, 76px); font-weight: 600; letter-spacing: -0.02em; }
-            p { margin: 0; color: #b9c8dd; }
+            h1 { margin: 0; font-size: clamp(36px, 7vw, 76px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+            .hero p { margin: 0; color: #b9c8dd; }
             .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
-            button {
+            button, .button {
                 font: inherit;
                 padding: 10px 18px;
                 border-radius: 999px;
                 border: 1px solid rgba(255, 255, 255, 0.28);
                 background: rgba(255, 255, 255, 0.08);
                 color: inherit;
+                text-decoration: none;
                 cursor: pointer;
             }
-            button:hover { background: rgba(255, 255, 255, 0.16); }
+            button:hover, .button:hover { background: rgba(255, 255, 255, 0.16); }
+            main { max-width: 760px; margin: 0 auto; padding: 72px 24px 120px; }
+            h2 { margin: 56px 0 12px; font-size: 26px; font-weight: 600; }
+            h2:first-child { margin-top: 0; }
+            main p, main li { color: #c9d6e8; }
+            ul { padding-left: 20px; }
+            pre {
+                margin: 12px 0 0;
+                padding: 16px 18px;
+                overflow-x: auto;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                font-size: 14px;
+                line-height: 1.55;
+            }
+            code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+            footer { padding: 32px 24px 48px; text-align: center; color: #8aa0bd; font-size: 14px; }
         </style>
     </head>
     <body>
-        <section class="hero">
+        <header class="hero">
             <h1>snowfall-js</h1>
-            <p>Scroll the page to stir up the snow.</p>
+            <p>Falling snow for React, Next.js and plain JavaScript. Scroll the page to stir it up.</p>
             <div class="controls">
                 <button type="button" data-action="toggle">Pause</button>
                 <button type="button" data-scale="1">Size 1.0</button>
                 <button type="button" data-scale="1.3">Size 1.3</button>
                 <button type="button" data-scale="1.6">Size 1.6</button>
+                <a class="button" href="https://github.com/serhatzunluoglu/snowfall-js">GitHub</a>
             </div>
-        </section>
+        </header>
+
+        <main>
+            <h2>A snow effect that feels like real snow</h2>
+            <p>snowfall-js draws soft, layered snowflakes on a single canvas over your page. It never blocks clicks, starts with a gentle fade-in, and answers scrolling with a gust of wind that slowly calms down.</p>
+            <ul>
+                <li>Three depth layers: distant specks, mid-size flakes and a few large blurry ones close to the viewer.</li>
+                <li>Around 1 ms per frame on a laptop. Fewer flakes and 1x resolution on phones.</li>
+                <li>Works with the Next.js App Router and Server Components.</li>
+                <li>Pauses in background tabs and respects reduced motion.</li>
+                <li>No dependencies, TypeScript types included, MIT licensed.</li>
+            </ul>
+
+            <h2>Install</h2>
+            <pre><code>npm install github:serhatzunluoglu/snowfall-js</code></pre>
+
+            <h2>React and Next.js</h2>
+            <p>Add the component once, in your root layout:</p>
+            <pre><code>import { Snowfall } from "snowfall-js/react";
+
+export default function RootLayout({ children }) {
+    return (
+        &lt;html lang="en"&gt;
+            &lt;body&gt;
+                {children}
+                &lt;Snowfall /&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    );
+}</code></pre>
+
+            <h2>Plain JavaScript</h2>
+            <pre><code>import { mountSnowfall } from "snowfall-js";
+
+const snow = mountSnowfall({ flakeScale: 1.5 });</code></pre>
+
+            <h2>Options</h2>
+            <p>Change flake size, color, count, speed, drift, blur and scroll wind. See the <a href="https://github.com/serhatzunluoglu/snowfall-js#options">full list of options</a> on GitHub.</p>
+        </main>
+
+        <footer>MIT licensed. Made by <a href="https://github.com/serhatzunluoglu">Serhat İsmail Zunluoğlu</a>.</footer>
 
         <script src="../dist/snowfall.global.js"></script>
         <script>

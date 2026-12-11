@@ -1,26 +1,34 @@
 {
   "name": "snowfall-js",
   "version": "1.0.0",
-  "description": "Soft, depth-layered falling snow for React, Next.js and plain JavaScript. Canvas 2D, no dependencies.",
+  "description": "Falling snow effect for React, Next.js and plain JavaScript. Soft, layered, scroll-reactive snowfall on one canvas, no dependencies.",
   "license": "MIT",
   "author": "Serhat İsmail Zunluoğlu",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/serhatzunluoglu/snowfall-js.git"
   },
-  "homepage": "https://github.com/serhatzunluoglu/snowfall-js#readme",
+  "homepage": "https://serhatzunluoglu.github.io/snowfall-js/",
   "bugs": {
     "url": "https://github.com/serhatzunluoglu/snowfall-js/issues"
   },
   "keywords": [
     "snow",
     "snowfall",
+    "snow-effect",
+    "falling-snow",
+    "snowflakes",
     "christmas",
     "winter",
-    "canvas",
+    "holiday",
     "react",
+    "react-component",
     "nextjs",
-    "animation"
+    "next.js",
+    "canvas",
+    "animation",
+    "particles",
+    "typescript"
   ],
   "type": "module",
   "sideEffects": false,

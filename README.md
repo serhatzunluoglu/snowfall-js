@@ -1,8 +1,12 @@
-<a href="docs/demo.mp4"><picture><source srcset="docs/demo.webp" type="image/webp"><img src="docs/demo.gif" alt="snowfall-js falling on a web page" width="840" height="548"></picture></a>
+<a href="docs/demo.mp4"><picture><source srcset="docs/demo.webp" type="image/webp"><img src="docs/demo.gif" alt="snowfall-js falling snow effect on a web page" width="840" height="548"></picture></a>
 
-# snowfall-js
+# snowfall-js: falling snow effect for React, Next.js and JavaScript
 
-Soft, layered falling snow for React, Next.js and plain web pages. It draws on a single canvas, never blocks clicks, and responds to scrolling with a gust of wind.
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![TypeScript](https://img.shields.io/badge/types-TypeScript-3178c6.svg)](src/engine.ts) ![No dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
+
+**[Live demo](https://serhatzunluoglu.github.io/snowfall-js/)**
+
+A soft, layered snowfall animation for any website: a drop-in `<Snowfall />` component for React and Next.js, and a small API for plain JavaScript. It draws on a single canvas, never blocks clicks, and responds to scrolling with a gust of wind. Good for Christmas, New Year and winter themes.
 
 - Three depth layers: small distant flakes, mid-size flakes, and a few large blurry ones close to the viewer.
 - Flakes sway and drift on a gentle breeze. Scrolling pushes them up or down, then the air calms down.
